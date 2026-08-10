@@ -4,12 +4,12 @@ import { getFirestore, Firestore } from "firebase/firestore";
 import { getFunctions } from "firebase/functions";
 
 export const firebaseConfig = {
-  apiKey: "AIzaSyC1tEJer2dFtubn4fbXQE-ulBmaupSMZlw",
-  authDomain: "mh-todo-app.firebaseapp.com",
-  projectId: "mh-todo-app",
-  storageBucket: "mh-todo-app.firebasestorage.app",
-  messagingSenderId: "1018966805266",
-  appId: "1:1018966805266:web:c7652779a4cfaec4ffc1cb"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "",
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "",
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "",
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "",
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "",
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || ""
 };
 
 // Initialize Firebase App

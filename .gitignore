@@ -17,6 +17,10 @@ dist/
 dist-ssr/
 *.local
 
+# Backup files
+*.bak
+*.BAK
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -34,6 +38,8 @@ dist-ssr/
 
 # Environment files
 .env
+.env.*
+!.env.example
 .env.local
 .env.development.local
 .env.test.local
