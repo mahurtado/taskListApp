@@ -1,0 +1,37 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && (
+        request.auth.uid == userId ||
+        request.auth.token.preferred_username == userId ||
+        (request.auth.token.email != null && request.auth.token.email.split('@')[0] == userId)
+      );
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && request.auth.token.role == 'admin';
+    }
+
+    // Root users collection: /users/{userId}
+    match /users/{userId} {
+      allow read, write: if isOwner(userId) || isAdmin();
+
+      // Subcollection: /users/{userId}/tasks/{taskId}
+      match /tasks/{taskId} {
+        allow read, write: if isOwner(userId) || isAdmin();
+      }
+    }
+
+    // CollectionGroup rule for tasks subcollections across all users
+    match /{path=**}/tasks/{taskId} {
+      allow read, write: if isAdmin();
+    }
+  }
+}
